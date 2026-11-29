@@ -380,10 +380,10 @@
         "backupDeleteAll": "すべてのバックアップを削除",
         "backupDeleteAllConfirmTitle": "すべてのバックアップを削除",
         "backupDeleteAllConfirmDescription": "すべてのワークスペースのバックアップファイルが完全に削除されます。本当によろしいですか？",
-        "backupDeleteAllConfirmAction": "Delete all",
+        "backupDeleteAllConfirmAction": "すべて削除",
         "backupCancel": "キャンセル",
-        "backupIntervalMinutes": "{{count}} min",
-        "backupIntervalHours": "{{count}} h"
+        "backupIntervalMinutes": "{{count}} 分",
+        "backupIntervalHours": "{{count}} 時間"
     },
     "accounts": {
         "profileAndAccount": "プロファイルとアカウント",
