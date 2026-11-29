@@ -11,6 +11,11 @@
   },
   "setupV5": {
     "back": "Tillbaka",
+    "backupTitle": "Säkerhetskopiering av flikar och arbetsytor",
+    "backupDescription": "Floorp sparar regelbundet dina öppna flikar och arbetsytor så att du kan återställa dem senare. Det är på som standard.",
+    "backupEnable": "Säkerhetskopiera flikar och arbetsytor automatiskt",
+    "backupDetails": "Sparade data inkluderar flik-URL: er, titlar, klistrat tillstånd, behållare och historik och lagras i din profilmapp (arbetsytor/säkerhetskopiering). Formulärposter och sessionslagring sparas inte. Säkerhetskopior äldre än lagringsperioden tas bort automatiskt. Du kan ändra detta när som helst i Inställningar.",
+    "backupOpenSettings": "Öppna säkerhetskopieringsinställningar",
     "supportLabels": {
       "disabled": "Öppna inte automatiskt",
       "blocking": "Öppna med mina blockeringsinställningar",
