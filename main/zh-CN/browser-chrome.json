@@ -355,6 +355,14 @@
       "userAgent": "使用手机UserAgent",
       "extension": "显示扩展",
       "sideBarTool": "显示侧边栏工具",
+      "staticPanels": {
+        "browser-manager-sidebar": "我的足迹",
+        "bookmark-sidebar": "书签",
+        "history-sidebar": "历史",
+        "download-sidebar": "下载",
+        "notes-sidebar": "便笺",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "添加面板",
       "add": "添加",
       "cancel": "取消"
