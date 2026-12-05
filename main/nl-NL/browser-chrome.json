@@ -355,6 +355,14 @@
       "userAgent": "Mobiele User Agent gebruiken",
       "extension": "Toon extensie",
       "sideBarTool": "Zijbalk Tool weergeven",
+      "staticPanels": {
+        "browser-manager-sidebar": "Browserbeheerprogramma",
+        "bookmark-sidebar": "Bladwijzers",
+        "history-sidebar": "Geschiedenis",
+        "download-sidebar": "Downloads",
+        "notes-sidebar": "Notities",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Paneel toevoegen",
       "add": "Toevoegen",
       "cancel": "Annuleren"
