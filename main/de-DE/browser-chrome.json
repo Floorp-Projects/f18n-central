@@ -355,6 +355,14 @@
       "userAgent": "Mobilen User-Agent verwenden",
       "extension": "Erweiterung anzeigen",
       "sideBarTool": "Seitenleisten-Werkzeug anzeigen",
+      "staticPanels": {
+        "browser-manager-sidebar": "Browser Manager Tool",
+        "bookmark-sidebar": "Lesezeichen",
+        "history-sidebar": "Verlauf",
+        "download-sidebar": "Downloads",
+        "notes-sidebar": "Notizen",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Panel hinzufügen",
       "add": "Hinzufügen",
       "cancel": "Abbrechen"
