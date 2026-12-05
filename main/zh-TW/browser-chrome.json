@@ -355,6 +355,14 @@
       "userAgent": "使用移動端 User Agent",
       "extension": "顯示擴充套件",
       "sideBarTool": "顯示側邊欄工具",
+      "staticPanels": {
+        "browser-manager-sidebar": "瀏覽器管理工具",
+        "bookmark-sidebar": "書籤",
+        "history-sidebar": "歷史",
+        "download-sidebar": "下載",
+        "notes-sidebar": "筆記",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "新增面板",
       "add": "新增",
       "cancel": "取消"
