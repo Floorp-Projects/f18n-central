@@ -355,6 +355,14 @@
       "userAgent": "Использовать пользовательский агент мобильного устройства",
       "extension": "Отображать расширение",
       "sideBarTool": "Отображать инструмент боковой панели",
+      "staticPanels": {
+        "browser-manager-sidebar": "Инструмент управления браузером",
+        "bookmark-sidebar": "Закладки",
+        "history-sidebar": "История",
+        "download-sidebar": "Загрузки",
+        "notes-sidebar": "Заметки",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Добавить панель",
       "add": "Добавить",
       "cancel": "Отменить"
