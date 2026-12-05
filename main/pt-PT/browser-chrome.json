@@ -355,6 +355,14 @@
       "userAgent": "Utilizar o Mobile User Agent",
       "extension": "Display Extension",
       "sideBarTool": "Display Sidebar Tool",
+      "staticPanels": {
+        "browser-manager-sidebar": "Ferramenta de gestão do navegador",
+        "bookmark-sidebar": "Favoritos",
+        "history-sidebar": "Histórico",
+        "download-sidebar": "Transferências",
+        "notes-sidebar": "Notas",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Adicionar painel",
       "add": "Adicionar",
       "cancel": "Cancelar"
