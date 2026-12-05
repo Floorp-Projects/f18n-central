@@ -355,6 +355,14 @@
       "userAgent": "Χρήση Mobile User Agent",
       "extension": "Εμφάνιση επέκτασης",
       "sideBarTool": "Εργαλείο εμφάνισης πλευρικής γραμμής",
+      "staticPanels": {
+        "browser-manager-sidebar": "Εργαλείο διαχείρισης προγράμματος περιήγησης",
+        "bookmark-sidebar": "Σελιδοδείκτες",
+        "history-sidebar": "Ιστορικό",
+        "download-sidebar": "Λήψεις",
+        "notes-sidebar": "Σημειώσεις",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Προσθήκη πίνακα",
       "add": "Προσθήκη",
       "cancel": "Ακύρωση"

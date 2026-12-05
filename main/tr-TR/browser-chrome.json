@@ -355,6 +355,14 @@
       "userAgent": "Mobil Kullanıcı Aracısını Kullan",
       "extension": "Ekran Uzantısı",
       "sideBarTool": "Kenar Çubuğu Aracını Görüntüle",
+      "staticPanels": {
+        "browser-manager-sidebar": "Tarayıcı Yöneticisi Aracı",
+        "bookmark-sidebar": "Yer İmleri",
+        "history-sidebar": "Geçmiş",
+        "download-sidebar": "İndirilenler",
+        "notes-sidebar": "Notlar",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Panel Ekle",
       "add": "Ekle",
       "cancel": "İptal Et"

@@ -355,6 +355,14 @@
       "userAgent": "Använd mobil användaragent",
       "extension": "Visa förlängning",
       "sideBarTool": "Visa sidofält verktyg",
+      "staticPanels": {
+        "browser-manager-sidebar": "Verktyg för webbläsarhantering",
+        "bookmark-sidebar": "Bokmärken",
+        "history-sidebar": "Historik",
+        "download-sidebar": "Hämtningar",
+        "notes-sidebar": "Anteckningar",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Lägg till panel",
       "add": "Lägg till",
       "cancel": "Avbryt"

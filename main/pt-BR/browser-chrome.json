@@ -355,6 +355,14 @@
       "userAgent": "Usar agente móvel",
       "extension": "Exibir extensão",
       "sideBarTool": "Exibir barra lateral",
+      "staticPanels": {
+        "browser-manager-sidebar": "Ferramenta de gerenciamento do navegador",
+        "bookmark-sidebar": "Marcadores",
+        "history-sidebar": "Histórico",
+        "download-sidebar": "Downloads",
+        "notes-sidebar": "Anotações",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Adicionar painel",
       "add": "Adicionar",
       "cancel": "Cancelar"

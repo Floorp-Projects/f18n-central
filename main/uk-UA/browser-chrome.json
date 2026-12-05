@@ -355,6 +355,14 @@
       "userAgent": "Використовувати мобільний агент користувача",
       "extension": "Показати розширення",
       "sideBarTool": "Display Sidebar Tool",
+      "staticPanels": {
+        "browser-manager-sidebar": "Browser Manager Tool",
+        "bookmark-sidebar": "Закладки",
+        "history-sidebar": "Історія",
+        "download-sidebar": "Завантаження",
+        "notes-sidebar": "Нотатки",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Додати панель",
       "add": "Додати",
       "cancel": "Скасувати"

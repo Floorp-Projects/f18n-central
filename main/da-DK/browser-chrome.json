@@ -355,6 +355,14 @@
       "userAgent": "Brug mobil brugeragent",
       "extension": "Vis udvidelse",
       "sideBarTool": "Vis værktøjssidepanel",
+      "staticPanels": {
+        "browser-manager-sidebar": "Browser Manager Tool",
+        "bookmark-sidebar": "Bogmærker",
+        "history-sidebar": "Historik",
+        "download-sidebar": "Downloads",
+        "notes-sidebar": "Noter",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Tilføj panel",
       "add": "Tilføj",
       "cancel": "Annuller"
