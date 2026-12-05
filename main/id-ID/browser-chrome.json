@@ -355,6 +355,14 @@
       "userAgent": "Gunakan Agen Pengguna Seluler",
       "extension": "Tampilkan Ekstensi",
       "sideBarTool": "Tampilkan Alat Bilah Samping",
+      "staticPanels": {
+        "browser-manager-sidebar": "Browser Manager Tool",
+        "bookmark-sidebar": "Markah",
+        "history-sidebar": "Riwayat",
+        "download-sidebar": "Unduhan",
+        "notes-sidebar": "Catatan",
+        "floorp-os-sidebar": "Floorp OS"
+      },
       "title": "Tambahkan Panel",
       "add": "Tambah",
       "cancel": "Batal"
