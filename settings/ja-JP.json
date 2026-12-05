@@ -91,7 +91,7 @@
         "protonfix": "Firefox UI Fix",
         "fluerial": "Fluerial",
         "deprecated": "非推奨",
-        "recommended": "おすすめ",
+        "recommended": "推奨",
         "deprecatedDesignWarning": "{{design}} は、Firefox が Nova デザインに置き換えられる以前の Proton デザイン向けに作成されたものです。更新に伴い正しく表示されなくなる可能性があるため、非推奨となっています。 {{recommended}} への切り替えをおすすめします。",
         "switchToRecommendedDesign": "{{recommended}} に切り替える",
         "interfaceDescription": "インターフェイスのデザインを選択します。 既定は [Proton] です。",
