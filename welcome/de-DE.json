@@ -17,9 +17,9 @@
     "backupDetails": "Saved data includes tab URLs, titles, pinned state, containers and history, and is stored in your profile folder (workspaces/backup). Form entries and session storage are not saved. Backups older than the retention period are deleted automatically. You can change this at any time in Settings.",
     "backupOpenSettings": "Open backup settings",
     "supportLabels": {
-      "disabled": "Do not open automatically",
+      "disabled": "Nicht automatisch öffnen",
       "blocking": "Open with my blocker settings",
-      "support": "Allow ads to support Floorp"
+      "support": "Werbung erlauben, um Floorp zu unterstützen"
     },
     "supportNotice": "This is a draft choice. It takes effect when you press “Start using Floorp” on the next page. Closing setup before then keeps your current settings.",
     "steps": [
