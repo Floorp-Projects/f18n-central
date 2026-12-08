@@ -1,12 +1,12 @@
 {
   "setupRich": {
     "selected": "Seçilen",
-    "languageActive": "Used for menus and settings",
-    "palettePreview": "Color preview",
-    "searchDestination": "Address bar search provider",
-    "enlarge": "Enlarge the {{feature}} screenshot",
-    "enlargeShort": "View larger",
-    "closePreview": "Close preview",
+    "languageActive": "Menüler ve ayarlar için kullanılır",
+    "palettePreview": "Renk önizleme",
+    "searchDestination": "Adres çubuğu arama sağlayıcısı",
+    "enlarge": "{{feature}} ekran görüntüsünü büyüt",
+    "enlargeShort": "Daha büyük göster",
+    "closePreview": "Ön izlemeyi kapat",
     "actualScreenshot": "An actual Floorp screenshot. Appearance varies with your version and settings."
   },
   "setupV5": {
