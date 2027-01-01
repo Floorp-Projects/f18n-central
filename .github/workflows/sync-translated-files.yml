@@ -156,7 +156,7 @@ jobs:
     needs: merge-crowdin
     if: ${{ always() && needs.merge-crowdin.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 355
     steps:
       - name: Checkout latest f18n repository
         uses: actions/checkout@v4
@@ -195,6 +195,8 @@ jobs:
 
       - name: Commit and push synchronization branch
         id: changes
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
         run: |
           set -euo pipefail
           cd floorp
@@ -212,6 +214,7 @@ jobs:
           HEAD_SHA="$(git rev-parse HEAD)"
           REMOTE_SHA="$(git ls-remote --heads origin "refs/heads/$SYNC_BRANCH" | cut -f1)"
           if [ -n "$REMOTE_SHA" ]; then
+            python3 ../f18n-central/scripts/queue_floorp_sync.py --before-push
             git push \
               --force-with-lease="refs/heads/$SYNC_BRANCH:$REMOTE_SHA" \
               origin "HEAD:refs/heads/$SYNC_BRANCH"
@@ -233,7 +236,7 @@ jobs:
           F18N_SHA="$(git -C f18n-central rev-parse HEAD)"
           BODY="Automated translation sync from Floorp-Projects/f18n-central@$F18N_SHA.
 
-          This PR is merged automatically only after every Floorp check passes. If validation fails, the PR remains open for review."
+          Floorp's merge queue revalidates this PR after its checks pass. If validation fails, the PR remains open for review."
           PR_NUMBER="$(
             gh pr list \
               --repo "$FLOORP_REPOSITORY" \
@@ -265,79 +268,11 @@ jobs:
 
           echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
 
-      - name: Wait for Floorp checks
-        if: steps.changes.outputs.has_changes == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.PAT }}
-          PR_NUMBER: ${{ steps.floorp-pr.outputs.number }}
-        run: |
-          set -euo pipefail
-          # Floorp's .github/scripts/native_ci.py selects Windows by diff and
-          # ARM only for full runs. Wait for the stable PR checks here, then
-          # watch all reported checks (including any selected platforms).
-          EXPECTED_CHECKS=(
-            "smoke"
-            "Native Runtime / macos-latest"
-            "Native Runtime / ubuntu-24.04"
-          )
-          MISSING_CHECKS=("${EXPECTED_CHECKS[@]}")
-          for _ in $(seq 1 40); do
-            CHECKS="$(
-              gh pr checks "$PR_NUMBER" \
-                --repo "$FLOORP_REPOSITORY" \
-                --json name,bucket 2>/dev/null || true
-            )"
-            MISSING_CHECKS=()
-            for expected in "${EXPECTED_CHECKS[@]}"; do
-              if ! jq -e --arg name "$expected" \
-                'any(.[]; .name == $name)' <<< "${CHECKS:-[]}" >/dev/null; then
-                MISSING_CHECKS+=("$expected")
-              fi
-            done
-            if [ "${#MISSING_CHECKS[@]}" -eq 0 ]; then
-              break
-            fi
-            sleep 15
-          done
-
-          if [ "${#MISSING_CHECKS[@]}" -ne 0 ]; then
-            echo "Expected Floorp checks were not reported:" >&2
-            printf '  %s\n' "${MISSING_CHECKS[@]}" >&2
-            exit 1
-          fi
-
-          gh pr checks "$PR_NUMBER" \
-            --repo "$FLOORP_REPOSITORY" \
-            --watch \
-            --interval 15 \
-            --fail-fast
-
-      - name: Atomically merge Floorp synchronization PR
+      - name: Wait for Floorp checks and merge through the queue
         if: steps.changes.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT }}
           PR_NUMBER: ${{ steps.floorp-pr.outputs.number }}
           EXPECTED_BASE_SHA: ${{ steps.changes.outputs.base_sha }}
           EXPECTED_HEAD_SHA: ${{ steps.changes.outputs.head_sha }}
-        run: |
-          set -euo pipefail
-          PR_STATE="$(gh api "repos/$FLOORP_REPOSITORY/pulls/$PR_NUMBER")"
-          CURRENT_BASE_SHA="$(jq -r '.base.sha' <<< "$PR_STATE")"
-          CURRENT_HEAD_SHA="$(jq -r '.head.sha' <<< "$PR_STATE")"
-          if [ "$CURRENT_BASE_SHA" != "$EXPECTED_BASE_SHA" ]; then
-            echo "Floorp main changed while checks were running; refusing to merge." >&2
-            exit 1
-          fi
-          if [ "$CURRENT_HEAD_SHA" != "$EXPECTED_HEAD_SHA" ]; then
-            echo "PR head changed while checks were running; refusing to merge." >&2
-            exit 1
-          fi
-
-          RESULT="$(
-            gh api \
-              --method PUT \
-              "repos/$FLOORP_REPOSITORY/pulls/$PR_NUMBER/merge" \
-              -f merge_method=squash \
-              -f "sha=$EXPECTED_HEAD_SHA"
-          )"
-          jq -e '.merged == true' <<< "$RESULT"
+        run: python3 -u f18n-central/scripts/queue_floorp_sync.py
