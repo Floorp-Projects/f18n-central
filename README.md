@@ -96,14 +96,16 @@ translations directly to Floorp's `main` branch:
    being replayed in later PRs.
 3. The translated files are copied to the `automation/sync-translations`
    branch in Floorp and submitted as a pull request.
-4. The synchronization pull request is merged only after all expected Floorp
-   integration checks pass and its tested head commit is unchanged. Failed
-   validation or CI leaves the pull request open for review.
+4. Once the reported checks pass and GitHub marks the PR clean, the workflow
+   verifies the original base and head and submits the pinned head to Floorp's
+   merge queue. The queue retests against the latest main. Publication succeeds
+   only when GitHub reports the PR merged. Check failures or removal from the
+   queue stop publication without bypassing branch protection.
 
 Both synchronization workflows use the `localization-sync` concurrency group,
 so source and translated-file updates cannot run at the same time. They require
 the `PAT` Actions secret to have permission to push branches, create pull
-requests, and merge pull requests in both repositories.
+requests, merge Crowdin PRs and enqueue Floorp PRs.
 
 If a manual translation on main conflicts with Crowdin, merge main into the
 crowdin branch and resolve the affected keys without dropping either side's
