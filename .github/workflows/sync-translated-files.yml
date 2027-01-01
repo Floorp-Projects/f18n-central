@@ -272,12 +272,13 @@ jobs:
           PR_NUMBER: ${{ steps.floorp-pr.outputs.number }}
         run: |
           set -euo pipefail
+          # Floorp's .github/scripts/native_ci.py selects Windows by diff and
+          # ARM only for full runs. Wait for the stable PR checks here, then
+          # watch all reported checks (including any selected platforms).
           EXPECTED_CHECKS=(
             "smoke"
             "Native Runtime / macos-latest"
             "Native Runtime / ubuntu-24.04"
-            "Native Runtime / ubuntu-24.04-arm"
-            "Native Runtime / windows-latest"
           )
           MISSING_CHECKS=("${EXPECTED_CHECKS[@]}")
           for _ in $(seq 1 40); do
